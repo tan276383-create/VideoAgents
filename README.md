@@ -1,10 +1,3 @@
----
-title: VideoAgents
-sdk: docker
-app_port: 7860
-suggested_hardware: cpu-basic
----
-
 <p align="center">
   <img src="docs/assets/readme/logo.png" alt="VideoAgents" width="96" />
 </p>
