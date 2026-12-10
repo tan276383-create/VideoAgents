@@ -4,7 +4,7 @@ This branch adds a GitHub Codespaces development container. The VideoAgents back
 
 ## Start it
 
-1. Open [this Codespaces creation link](https://codespaces.new/tan276383-create/VideoAgents?quickstart=1) in Chrome.
+1. Open [this Codespaces creation link](https://codespaces.new/tan276383-create/VideoAgents/tree/deploy/android-cloud) in Chrome.
 2. If GitHub asks for a branch, select `deploy/android-cloud`.
 3. Choose a **2-core** machine. Do not enable paid usage or add a payment method just for this test.
 4. Wait for the first build to finish. It installs Python dependencies, FFmpeg and Chromium; this can take several minutes.
