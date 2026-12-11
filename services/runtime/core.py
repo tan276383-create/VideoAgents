@@ -17820,9 +17820,16 @@ async def api_test_openrouter(body: dict):
         return {"ok": True, "label": d.get("label"),
                 "usage": d.get("usage"), "limit": d.get("limit")}
     except urllib.error.HTTPError as e:
+        # Preserve the provider's response body: a bare status code cannot
+        # distinguish an invalid key, a missing endpoint, or a proxy error.
+        try:
+            detail = e.read().decode("utf-8", "replace").strip()
+        except Exception:  # noqa: BLE001
+            detail = ""
+        detail = detail[:500]
         if e.code == 401:
-            return {"ok": False, "error": "Invalid key (401)"}
-        return {"ok": False, "error": f"HTTP {e.code}"}
+            return {"ok": False, "error": "Invalid key (401)" + (f": {detail}" if detail else "")}
+        return {"ok": False, "error": f"OpenRouter HTTP {e.code}" + (f": {detail}" if detail else "")}
     except Exception as e:  # noqa: BLE001
         return {"ok": False, "error": str(e)[:200]}
 
